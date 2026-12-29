@@ -1,0 +1,36 @@
+.door {
+  position:absolute; width:min(10vw,18cqh); aspect-ratio:.535; transform:translateX(-50%);
+  background:#fbf9e8; box-shadow: -3px 2px #494032;
+}
+.field-study .door:nth-of-type(2),.field-study .door:nth-of-type(4) { width:min(7vw,12.5cqh); }
+.door:before { content:""; position:absolute; background:#18371d60; top:100%; height:36%; width:100%;
+  left:0; transform-origin:top; transform:skew(-56deg); pointer-events:none; }
+.negative { position:absolute; inset:clamp(2px,.24vw,4px); overflow:hidden; }
+.negative img { width:100%; height:100%; object-fit:cover; transition:scale .65s ease-out; }
+.door:is(:hover,:focus-visible,.near) img { scale:1.09; }
+.door:is(:hover,:focus-visible,.near) { background:#fff; box-shadow:-4px 2px #494032,0 0 20px #fffae1; }
+.scenery { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.scenery > g { pointer-events:visiblePainted; }
+.turbine-windows { opacity:.5; transition:opacity .6s; }
+.door:is(:hover,:focus-visible,.near) .turbine-windows { opacity:1; fill:#ffed8b; }
+.tower-glint { animation:flash 6s steps(5) infinite; }
+@keyframes flash { 0%, 44%, 57%, 100% {opacity:0;} 51% {opacity:1;} }
+.london-bus { transition:transform .95s ease-out; }
+.door:is(:hover,:focus-visible,.near) .london-bus { transform:translateX(5px); }
+.paper-lamp { transform-origin:0 0; animation:rock 3s ease-in-out infinite alternate; }
+.door:is(:hover,:focus-visible,.near) .paper-lamp { filter:drop-shadow(0 0 4px #ff652f); }
+@keyframes rock { from { transform:rotate(-5deg); } to { transform:rotate(5deg); } }
+.jazz-notes { animation:notes 3.2s ease-in-out infinite; }
+@keyframes notes { 0%,100% { opacity:0; } 24%,65% { opacity:1; } 100% { transform:translate(3px,-12px); } }
+.sea-bird { animation:glide 5s ease-in-out infinite alternate; }
+@keyframes glide { to { transform:translate(4px,-6px); } }
+.caption { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(100% + 9px); font:400 25px/1 var(--pixel);
+  white-space:nowrap; color:#272a28; opacity:0; }
+.door:is(:hover,:focus-visible,.near) .caption { opacity:1; }
+@container field (aspect-ratio < .92) {
+  .door { width:min(16.8cqw,9.9cqh); }
+  .field-study .door:nth-of-type(2),.field-study .door:nth-of-type(4) { width:min(14.6cqw,9.6cqh); }
+  .door:before { height:27%; transform:skew(-29deg); }
+  .door:nth-of-type(even):before { height:19%; }
+  .caption { font-size:20px; }
+}
